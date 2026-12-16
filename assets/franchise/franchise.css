@@ -1,8 +1,8 @@
 /* Hallmark · shape: custom (partner page: the offer, the four supports, the open questions, the model store) · genre: editorial · theme: brand · job: join (enquire by LINE) · copy: brand facts verbatim
- * paper: oklch(97.4% 0.005 200) · accent: oklch(83.4% 0.204 153) · display: Noto Sans TC 900 · body: Noto Sans TC 400 · hero: Stage (head on the navy field, the store-front slot on the right) · nav: edge-aligned (logo, two links, a quiet LINE action) · footer: colophon block (company, address, hours, site links) · signature: the four things HQ provides, set as large as the hero head
+ * paper: oklch(97.4% 0.005 200) · accent: oklch(83.4% 0.204 153) · display: Noto Sans TC 900 · body: Noto Sans TC 400 · hero: Stage (head on the navy field, the store-front slot on the right) · nav: the live site's header (six links, call and LINE actions, burger under 1140px) · footer: colophon block (company, address, hours, site links) · signature: the four things HQ provides, set as large as the hero head
  * axes: light/grotesk-heavy/chromatic-green · posture: Committed (navy field carries the hero, the open-questions band and the footer; mint stays the signal) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a franchise page could be anyone's; answered by printing the four things HQ really provides large and saying plainly which terms are not yet published */
-/* Hallmark · dismissed 42 · the nav is the stamped edge-aligned bar, logo plus two links and a quiet LINE action, matching the live site's navy header */
+/* Hallmark · dismissed 42 · the nav is the live site's own header, kept identical across every page of voltbuddys.com at the owner's request */
 /* Hallmark · waive 49b · the store address link wraps at 320px only between its two phrases · a full Taiwanese street address cannot fit one line on the narrowest phone and nowrap would overflow */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -29,15 +29,29 @@ h1, h2, h3 { text-wrap: balance; }
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-accent); color: var(--color-accent-ink); border-radius: var(--radius-pill); }
 .skip:focus-visible { top: var(--space-md); outline: 3px solid var(--color-on-field); outline-offset: 2px; }
 
-/* ---------- 導覽 ---------- */
-.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-field); color: var(--color-on-field-2); border-bottom: 1px solid var(--color-field-rule); }
-.nav .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 72px; }
-.nav__brand { display: inline-flex; flex-shrink: 0; }
-.nav__brand img { height: 44px; width: auto; }
-.nav__links { display: flex; align-items: center; gap: var(--space-lg); }
-.nav__links a:not(.btn) { color: var(--color-on-field-2); text-decoration: none; font-size: var(--text-md); padding: var(--space-xs) 0; transition: color var(--dur-short) var(--ease-out); }
-.nav__links a:not(.btn):hover { color: var(--color-on-field); }
-.nav a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+/* ---------- 導覽（與官網其他頁同一套選單，1140px 以下收成漢堡選單，開合由 assets/site.js 處理） ---------- */
+.site-header { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-field); color: var(--color-on-field-2); }
+.site-header .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 72px; padding-block: var(--space-sm); }
+.brand { display: inline-flex; flex-shrink: 0; }
+.brand img { height: 48px; width: auto; }
+.site-nav { display: flex; align-items: center; gap: var(--space-2xs) var(--space-lg); }
+.nav-link { white-space: nowrap; color: var(--color-on-field-2); text-decoration: none; font-size: var(--text-md); padding: var(--space-xs) 0; border-bottom: 2px solid transparent; transition: color var(--dur-short) var(--ease-out); }
+.nav-link:hover { color: var(--color-on-field); }
+.nav-link[aria-current="page"] { color: var(--color-on-field); font-weight: 700; border-bottom-color: var(--color-accent); }
+.nav-actions { display: flex; gap: var(--space-xs); }
+.site-header a:focus-visible, .menu-toggle:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; border-radius: 4px; }
+.menu-toggle { display: none; width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--color-field-rule); background: transparent; color: var(--color-on-field); cursor: pointer; align-items: center; justify-content: center; transition: border-color var(--dur-short) var(--ease-out); }
+.menu-toggle:hover { border-color: var(--color-on-field-2); }
+.menu-toggle:active { transform: translateY(1px); }
+@media (max-width: 71.25rem) {
+  .menu-toggle { display: inline-flex; }
+  .site-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding-block: var(--space-xs) var(--space-2xs); }
+  .site-nav.open { display: flex; }
+  .nav-link { font-size: var(--text-md); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-field-rule); }
+  .nav-link[aria-current="page"] { border-bottom-color: var(--color-field-rule); color: var(--color-accent); }
+  .nav-actions { flex-direction: column; padding-top: var(--space-sm); }
+  .brand img { height: 40px; }
+}
 
 /* ---------- 首屏 ---------- */
 .hero { background: var(--color-field); color: var(--color-on-field); }
@@ -127,7 +141,6 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* ---------- 平板與手機 ---------- */
 @media (max-width: 60rem) {
-  .nav__links a:not(.btn) { display: none; }
   .hero .container, .support__head, .support li, .terms .container, .store .container, .close .container, .foot .container { grid-template-columns: minmax(0, 1fr); }
   .hero .container { min-height: 0; max-height: none; gap: var(--space-xl); padding-block: var(--space-2xl) var(--space-3xl); }
   .slot--front { aspect-ratio: 4 / 3; max-height: none; justify-self: stretch; padding: var(--space-lg); }
@@ -136,8 +149,6 @@ h1, h2, h3 { text-wrap: balance; }
   .slot--inside { min-height: 0; }
 }
 @media (max-width: 40rem) {
-  .nav .container { min-height: 64px; }
-  .nav__brand img { height: 36px; }
   .hero h1 { font-size: clamp(2.75rem, 13vw, 3.5rem); }
   .hero__actions, .hero__actions .btn { width: 100%; }
   .close__act, .close__act .btn { width: 100%; }
