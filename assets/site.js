@@ -119,7 +119,7 @@
   var ITEMS_API = 'https://kruflsixtejmhaucjikc.supabase.co/rest/v1/rpc/get_public_items';
   var PHOTO_BASE = 'https://kruflsixtejmhaucjikc.supabase.co/storage/v1/object/public/website-photos/';
   var TEL = 'tel:+88639590633';
-  var LINE = 'https://line.me/R/ti/p/%40938itjgm';
+  var LINE = 'https://line.me/R/ti/p/%40a9590633';
 
   function photoUrl(path) {
     // 路徑由資料庫限制成「品項 id／檔名」；仍逐段編碼，避免特殊字元變成別的網址。
